@@ -392,7 +392,7 @@
           <p class="hero-sub">Est. for the modern gentleman</p>
           <h1 class="wordmark">BONDS<br /><span class="gold">WATCH CO.</span></h1>
           <div class="hero-rule"></div>
-          <p class="lede">Thirteen automatic watches. Pick the dial that suits you — ice blue, emerald, burgundy, or red lacquer. Plus the new Ladies' Collection — twenty-two dials in two smaller sizes.</p>
+          <p class="lede">Forty-seven watches. Thirteen automatic dials — ice blue, emerald, burgundy, or red lacquer — plus the Ladies' Collection, six tourbillons, and six sports watches, every one custom made to order.</p>
           <p class="hero-status">Each watch is <strong>custom made to order</strong> — please allow about 3 weeks for delivery.</p>
         </div>
         <figure class="hero-figure">
@@ -429,15 +429,31 @@
       <div class="grid" id="ladiesGrid"></div>
     </section>
 
+    <section class="collection" aria-label="Tourbillon watches">
+      <div class="collection-head">
+        <h2>The Tourbillon Collection</h2>
+        <p>Six tourbillons, custom made to order — the twin-cage Twin and Atlas at $989.95, down to The Prism at $499.95. Tap any watch to see the dial up close.</p>
+      </div>
+      <div class="grid" id="tourbillonGrid"></div>
+    </section>
+
+    <section class="collection" aria-label="Sports watches">
+      <div class="collection-head">
+        <h2>The Sports Collection</h2>
+        <p>Six sports watches, custom made to order — five 200M dive watches from $214.95 to $299.95, plus The Heavyweight, a 46mm steel automatic at $99.95. Tap any watch to see the dial up close.</p>
+      </div>
+      <div class="grid" id="sportsGrid"></div>
+    </section>
+
     <section class="notes">
       <div class="note">
         <h2>From order to wrist</h2>
         <p>No shelf stock and no warehouse rows — each Bonds watch is <strong>custom made to order</strong>, with its dial printed for that watch. Production runs about a week, then shipping takes another two, so please allow <strong>roughly three weeks</strong> from order to wrist.</p>
-        <p>The twelve custom-dial men's models share the same build: a <strong>46mm case</strong>, an <strong>automatic movement</strong> that winds itself as you wear it, a date window, and <strong>3ATM water resistance</strong> — fine for rain and hand-washing, not for swimming. The <strong>Nautilus</strong> steps up to a sapphire crystal, a Miyota 8215 movement, and <strong>10ATM water resistance</strong>. The ladies' models come in <strong>31mm</strong> and <strong>28mm</strong> cases on black leather bands.</p>
+        <p>The twelve custom-dial men's models share the same build: a <strong>46mm case</strong>, an <strong>automatic movement</strong> that winds itself as you wear it, a date window, and <strong>3ATM water resistance</strong> — fine for rain and hand-washing, not for swimming. The <strong>Nautilus</strong> steps up to a sapphire crystal, a Miyota 8215 movement, and <strong>10ATM water resistance</strong>. The ladies' models come in <strong>31mm</strong> and <strong>28mm</strong> cases on black leather bands. The <strong>tourbillon</strong> and <strong>sports</strong> collections are made to order the same way — allow roughly three weeks. Five of the sports watches are true <strong>200M dive watches</strong>; The Heavyweight is <strong>3ATM</strong> — splash-proof only, fine for rain and hand-washing, not for swimming or the shower.</p>
       </div>
       <div class="note">
         <h2>Ordering</h2>
-        <p>The men's custom dials are <strong>$99.95</strong> a watch and The Nautilus is <strong>$229.00</strong>; ladies' watches run from <strong>$69.95 to $229.95</strong>. Tap <strong>Buy</strong> on any watch to check out securely — your shipping address is collected at checkout so the watch goes straight to you.</p>
+        <p>The men's custom dials are <strong>$99.95</strong> a watch and The Nautilus is <strong>$229.00</strong>; ladies' watches run from <strong>$69.95 to $229.95</strong>; the tourbillons run <strong>$499.95 to $989.95</strong> and the sports watches <strong>$99.95 to $299.95</strong>. Tap <strong>Buy</strong> on any watch to check out securely — your shipping address is collected at checkout so the watch goes straight to you. Pay by card, or split it with <strong>Klarna, Affirm, or Afterpay</strong> at checkout.</p>
         <p>Each watch is produced for its order, so allow <strong>roughly three weeks</strong> from checkout to wrist.</p>
       </div>
     </section>
@@ -523,6 +539,41 @@
         { name: "The Zinfandel 28mm",   img: "assets/asset-27.png",   alt: "Ladies' Blush 28mm Bonds dial — blush dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), desc: "Blush dial with gold numeral markers.", buy: "https://buy.stripe.com/00wcN5cozehpaI774U7Zu41" }
       ];
 
+      function tourbillonSpecs(movement) {
+        return [
+          ["Movement", movement],
+          ["Dial", "Custom BONDS"],
+          ["Delivery", "Made to order"]
+        ];
+      }
+
+      var TOURBILLON = [
+        { name: "The Twin", img: "assets/asset-28.webp", alt: "The Twin Bonds watch — double flying tourbillon with twin rotating cages on an open-worked skeleton dial", tag: "Tourbillon", price: "$989.95", desc: "Double flying tourbillon — twin rotating cages on an open-worked dial.", specs: tourbillonSpecs("Double flying tourbillon"), buy: "https://buy.stripe.com/5kQbJ13S36OXg2rbla7Zv0v" },
+        { name: "The Atlas", img: "assets/asset-29.webp", alt: "The Atlas Bonds watch — double flying tourbillon with a world map dial", tag: "Tourbillon", price: "$989.95", desc: "Double flying tourbillon with a world map dial.", specs: tourbillonSpecs("Double flying tourbillon"), buy: "https://buy.stripe.com/bJe9AT4W75KT3fFdti7Zv0w" },
+        { name: "The Apex", img: "assets/asset-30.webp", alt: "The Apex Bonds watch — RM-style flying tourbillon in a tonneau case", tag: "Tourbillon", price: "$749.95", desc: "RM-style flying tourbillon in a tonneau case.", specs: tourbillonSpecs("Flying tourbillon"), buy: "https://buy.stripe.com/4gM7sL0FR8X57vVah67Zv0x" },
+        { name: "The Luna", img: "assets/asset-31.webp", alt: "The Luna Bonds watch — moon phase tourbillon", tag: "Tourbillon", price: "$569.95", desc: "Moon phase tourbillon.", specs: tourbillonSpecs("Tourbillon, moon phase"), buy: "https://buy.stripe.com/5kQcN59cn0qz3fFah67Zv0y" },
+        { name: "The Cosmos", img: "assets/asset-32.webp", alt: "The Cosmos Bonds watch — constellation tourbillon with a star-chart dial", tag: "Tourbillon", price: "$519.95", desc: "Constellation tourbillon with a star-chart dial.", specs: tourbillonSpecs("Tourbillon"), buy: "https://buy.stripe.com/aFa00j60b6OX17x1KA7Zv0z" },
+        { name: "The Prism", img: "assets/asset-33.webp", alt: "The Prism Bonds watch — colour-diamond tourbillon", tag: "Tourbillon", price: "$499.95", desc: "Colour-diamond tourbillon.", specs: tourbillonSpecs("Tourbillon"), buy: "https://buy.stripe.com/14A5kDagr0qz2bB3SI7Zv0A" }
+      ];
+
+      function sportsSpecs(movement, caze, wr) {
+        return [
+          ["Movement", movement],
+          ["Case", caze],
+          ["Water resistance", wr],
+          ["Delivery", "Made to order"]
+        ];
+      }
+
+      var SPORTS = [
+        { name: "The Barracuda", img: "assets/asset-34.webp", alt: "The Barracuda Bonds watch — monster diver with Seiko NH36A day-date movement, rated to 200M", tag: "200M Diver", price: "$244.95", desc: "Monster diver — Seiko NH36A day-date movement, rated to 200M.", specs: sportsSpecs("Seiko NH36A", "42mm", "200M"), buy: "https://buy.stripe.com/fZucN574f3CLeYn1KA7Zv0B" },
+        { name: "The Ranger", img: "assets/asset-35.webp", alt: "The Ranger Bonds watch — FXD titanium diver with Miyota 8215 movement, rated to 200M", tag: "200M Diver", price: "$214.95", desc: "FXD titanium diver — Miyota 8215 movement in a 42mm titanium case, rated to 200M.", specs: sportsSpecs("Miyota 8215", "42mm titanium", "200M"), buy: "https://buy.stripe.com/00waEXagrc9h8zZexm7Zv0C" },
+        { name: "The Beacon", img: "assets/asset-36.webp", alt: "The Beacon Bonds watch — turtle diver with NH35 movement and a fully luminous dial, rated to 200M", tag: "200M Diver", price: "$239.95", desc: "Turtle diver — NH35 movement and a fully luminous dial, rated to 200M.", specs: sportsSpecs("NH35", "44mm", "200M"), buy: "https://buy.stripe.com/9B600jdsDa195nNfBq7Zv0D" },
+        { name: "The Phantom", img: "assets/asset-37.webp", alt: "The Phantom Bonds watch — Captain Willard diver in matte black PVD with NH35A movement, rated to 200M", tag: "200M Diver", price: "$299.95", desc: "Captain Willard in matte black PVD — NH35A movement, rated to 200M.", specs: sportsSpecs("NH35A", "44mm", "200M"), buy: "https://buy.stripe.com/7sY7sL1JV5KT3fF4WM7Zv0E" },
+        { name: "The Dart", img: "assets/asset-38.webp", alt: "The Dart Bonds watch — compact 37mm titanium diver with NH35A movement, rated to 200M", tag: "200M Diver", price: "$251.95", desc: "Compact 37mm titanium diver — NH35A movement, rated to 200M.", specs: sportsSpecs("NH35A", "37mm titanium", "200M"), buy: "https://buy.stripe.com/cNi3cvagrehp6rR0Gw7Zv0F" },
+        { name: "The Heavyweight", img: "assets/asset-39.webp", alt: "The Heavyweight Bonds watch — steel automatic in a 46mm case on a steel bracelet, 3ATM splash-proof", price: "$99.95", desc: "Steel automatic in a 46mm case on a steel bracelet. 3ATM — splash-proof only: fine for rain and hand-washing, not for swimming or the shower.", specs: sportsSpecs("Automatic", "46mm steel", "3ATM"), buy: "https://buy.stripe.com/cNieVdewHddl9E374U7Zv0G" }
+      ];
+
       function renderWatch(w, specs, gridEl) {
         var card = document.createElement("article");
         card.className = "card";
@@ -598,6 +649,8 @@
 
       WATCHES.forEach(function (w) { renderWatch(w, w.specs || SPECS, document.getElementById("grid")); });
       LADIES.forEach(function (w) { renderWatch(w, w.specs, document.getElementById("ladiesGrid")); });
+      TOURBILLON.forEach(function (w) { renderWatch(w, w.specs, document.getElementById("tourbillonGrid")); });
+      SPORTS.forEach(function (w) { renderWatch(w, w.specs, document.getElementById("sportsGrid")); });
 
       var lightbox = document.getElementById("lightbox");
       var lbImg = document.getElementById("lbImg");
