@@ -254,6 +254,11 @@
         color: var(--gold);
         white-space: nowrap;
       }
+      .desc {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+      }
       .specs {
         list-style: none;
         margin: 0.2rem 0 0;
@@ -387,7 +392,7 @@
           <p class="hero-sub">Est. for the modern gentleman</p>
           <h1 class="wordmark">BONDS<br /><span class="gold">WATCH CO.</span></h1>
           <div class="hero-rule"></div>
-          <p class="lede">Twelve automatic watches. Pick the dial that suits you — ice blue, emerald, burgundy, or red lacquer. Plus the new Ladies' Collection — sixteen dials in two smaller sizes.</p>
+          <p class="lede">Thirteen automatic watches. Pick the dial that suits you — ice blue, emerald, burgundy, or red lacquer. Plus the new Ladies' Collection — twenty-two dials in two smaller sizes.</p>
           <p class="hero-status">Each watch is <strong>custom made to order</strong> — please allow about 3 weeks for delivery.</p>
         </div>
         <figure class="hero-figure">
@@ -410,7 +415,7 @@
     <main>
       <div class="collection-head">
         <h2>The Collection</h2>
-        <p>All twelve dials, $99.95 each. Tap any watch to see the dial up close.</p>
+        <p>Thirteen watches — The Nautilus, our premium sapphire automatic, at $229.00, and twelve custom dials at $99.95 each. Tap any watch to see the dial up close.</p>
       </div>
 
       <div class="grid" id="grid"></div>
@@ -419,7 +424,7 @@
     <section class="collection" aria-label="Ladies' watches">
       <div class="collection-head">
         <h2>The Ladies' Collection</h2>
-        <p>Sixteen dials in two sizes — the 31mm and the 28mm — $69.95 each. Tap any watch to see the dial up close.</p>
+        <p>Twenty-two watches — six premium Tandorio models with custom BONDS dials, made to order, first, then sixteen dials in two sizes — the 31mm and the 28mm — $69.95 each. Tap any watch to see the dial up close.</p>
       </div>
       <div class="grid" id="ladiesGrid"></div>
     </section>
@@ -428,11 +433,11 @@
       <div class="note">
         <h2>From order to wrist</h2>
         <p>No shelf stock and no warehouse rows — each Bonds watch is <strong>custom made to order</strong>, with its dial printed for that watch. Production runs about a week, then shipping takes another two, so please allow <strong>roughly three weeks</strong> from order to wrist.</p>
-        <p>Every men's model shares the same build: a <strong>46mm case</strong>, an <strong>automatic movement</strong> that winds itself as you wear it, a date window, and <strong>3ATM water resistance</strong> — fine for rain and hand-washing, not for swimming. The ladies' models come in <strong>31mm</strong> and <strong>28mm</strong> cases on black leather bands.</p>
+        <p>The twelve custom-dial men's models share the same build: a <strong>46mm case</strong>, an <strong>automatic movement</strong> that winds itself as you wear it, a date window, and <strong>3ATM water resistance</strong> — fine for rain and hand-washing, not for swimming. The <strong>Nautilus</strong> steps up to a sapphire crystal, a Miyota 8215 movement, and <strong>10ATM water resistance</strong>. The ladies' models come in <strong>31mm</strong> and <strong>28mm</strong> cases on black leather bands.</p>
       </div>
       <div class="note">
         <h2>Ordering</h2>
-        <p>The men's collection is <strong>$99.95</strong> a watch; the Ladies' Collection is <strong>$69.95</strong>. Tap <strong>Buy</strong> on any watch to check out securely — your shipping address is collected at checkout so the watch goes straight to you.</p>
+        <p>The men's custom dials are <strong>$99.95</strong> a watch and The Nautilus is <strong>$229.00</strong>; ladies' watches run from <strong>$69.95 to $229.95</strong>. Tap <strong>Buy</strong> on any watch to check out securely — your shipping address is collected at checkout so the watch goes straight to you.</p>
         <p>Each watch is produced for its order, so allow <strong>roughly three weeks</strong> from checkout to wrist.</p>
       </div>
     </section>
@@ -459,19 +464,28 @@
         ["Delivery", "~3 weeks"]
       ];
 
+      var TD302M_SPECS = [
+        ["Movement", "Miyota 8215"],
+        ["Crystal", "Sapphire"],
+        ["Dial", "Custom BONDS logo"],
+        ["Water resistance", "10ATM"],
+        ["Delivery", "Made to order"]
+      ];
+
       var WATCHES = [
-        { name: "Ice Blue",           img: "assets/asset-02.png",           alt: "Ice Blue Bonds watch — brushed ice blue dial with baton markers and date window", buy: "https://buy.stripe.com/eVq00j3S3b5d8zZ0Gw7Zu3n" },
-        { name: "Crimson Red",        img: "assets/asset-03.png",       alt: "Crimson Red Bonds dial artwork — red lacquer dial with gold numeral markers", contain: true, buy: "https://buy.stripe.com/4gM28r0FR8X5aI7fBq7Zu3o" },
-        { name: "Minimal Black/Gold", img: "assets/asset-04.png", alt: "Minimal Black/Gold Bonds watch — black dial with gold BONDS lettering", buy: "https://buy.stripe.com/bJecN5agr8X5g2r74U7Zu3p" },
-        { name: "Ice Blue Numerals",  img: "assets/asset-01.png",  alt: "Ice Blue Numerals Bonds watch — ice blue dial with full numeral markers", tag: "First sample", buy: "https://buy.stripe.com/28E3cv4W72yH03tcpe7Zu3q" },
-        { name: "White/Navy",         img: "assets/asset-05.png",        alt: "White/Navy Bonds watch — white dial with navy BONDS lettering", buy: "https://buy.stripe.com/dRm9AT0FR2yH5nN4WM7Zu3r" },
-        { name: "Crest",              img: "assets/asset-06.png",             alt: "Crest Bonds watch — dial with the Bonds crest above the name", buy: "https://buy.stripe.com/fZu3cvbkv0qzeYn1KA7Zu3s" },
-        { name: "Bold",               img: "assets/asset-07.png",              alt: "Bold Bonds watch — bold BONDS lettering across the dial", buy: "https://buy.stripe.com/bJecN5bkvc9haI74WM7Zu3t" },
-        { name: "Emerald Green",      img: "assets/asset-08.png",     alt: "Emerald Green Bonds watch — deep green dial with gold lettering", buy: "https://buy.stripe.com/9B6dR9agr6OX17x1KA7Zu3u" },
-        { name: "Chronograph",        img: "assets/asset-09.png",       alt: "Chronograph Bonds watch — black dial with chronograph subdials", buy: "https://buy.stripe.com/eVqbJ14W7gpx3fF74U7Zu3v" },
-        { name: "Burgundy",           img: "assets/asset-10.png",          alt: "Burgundy Bonds watch — burgundy dial with gold lettering", buy: "https://buy.stripe.com/00wcN50FRa19eYn9d27Zu3w" },
-        { name: "Black Numerals",     img: "assets/asset-11.png",    alt: "Black Numerals Bonds watch — dial with full black numeral markers", buy: "https://buy.stripe.com/cNi9ATagr0qz8zZdti7Zu3x" },
-        { name: "Art Deco Numerals",  img: "assets/asset-12.png",     alt: "Art Deco Numerals Bonds watch — dial with Art Deco style numeral markers", buy: "https://buy.stripe.com/28EbJ1gEP8X57vVcpe7Zu3y" }
+        { name: "The Nautilus",             img: "assets/asset-02.webp",               alt: "TD302M Bonds watch — blue sunburst dial with BONDS in gold serif lettering, gold baton markers, date window, and stainless steel bracelet", tag: "Premium", price: "$229.00", desc: "Custom-logo automatic watch with a blue sunburst dial — sapphire crystal, 10ATM, Miyota 8215 movement, made to order.", specs: TD302M_SPECS, buy: "https://buy.stripe.com/28E3cvagr5KT17x60Q7Zv0f" },
+        { name: "The Glacier",           img: "assets/asset-03.png",           alt: "Ice Blue Bonds watch — brushed ice blue dial with baton markers and date window", desc: "Brushed ice blue dial with baton markers and a date window.", buy: "https://buy.stripe.com/eVq00j3S3b5d8zZ0Gw7Zu3n" },
+        { name: "The Scarlet",        img: "assets/asset-04.png",       alt: "Crimson Red Bonds dial artwork — red lacquer dial with gold numeral markers", contain: true, desc: "Red lacquer dial with gold numeral markers.", buy: "https://buy.stripe.com/4gM28r0FR8X5aI7fBq7Zu3o" },
+        { name: "The Onyx", img: "assets/asset-05.png", alt: "Minimal Black/Gold Bonds watch — black dial with gold BONDS lettering", desc: "Black dial with gold BONDS lettering.", buy: "https://buy.stripe.com/bJecN5agr8X5g2r74U7Zu3p" },
+        { name: "The Frost",  img: "assets/asset-01.png",  alt: "Ice Blue Numerals Bonds watch — ice blue dial with full numeral markers", tag: "First sample", desc: "Ice blue dial with full numeral markers.", buy: "https://buy.stripe.com/28E3cv4W72yH03tcpe7Zu3q" },
+        { name: "The Admiral",         img: "assets/asset-06.png",        alt: "White/Navy Bonds watch — white dial with navy BONDS lettering", desc: "White dial with navy BONDS lettering.", buy: "https://buy.stripe.com/dRm9AT0FR2yH5nN4WM7Zu3r" },
+        { name: "The Sovereign",              img: "assets/asset-07.png",             alt: "Crest Bonds watch — dial with the Bonds crest above the name", desc: "Dial with the Bonds crest above the name.", buy: "https://buy.stripe.com/fZu3cvbkv0qzeYn1KA7Zu3s" },
+        { name: "The Moose",               img: "assets/asset-08.png",              alt: "Bold Bonds watch — bold BONDS lettering across the dial", desc: "Bold BONDS lettering across the dial.", buy: "https://buy.stripe.com/bJecN5bkvc9haI74WM7Zu3t" },
+        { name: "The Musante",      img: "assets/asset-09.png",     alt: "Emerald Green Bonds watch — deep green dial with gold lettering", desc: "Deep green dial with gold lettering.", buy: "https://buy.stripe.com/9B6dR9agr6OX17x1KA7Zu3u" },
+        { name: "The Racer",        img: "assets/asset-10.png",       alt: "Chronograph Bonds watch — black dial with chronograph subdials", desc: "Black dial with chronograph subdials.", buy: "https://buy.stripe.com/eVqbJ14W7gpx3fF74U7Zu3v" },
+        { name: "The Bordeaux",           img: "assets/asset-11.png",          alt: "Burgundy Bonds watch — burgundy dial with gold lettering", desc: "Burgundy dial with gold lettering.", buy: "https://buy.stripe.com/00wcN50FRa19eYn9d27Zu3w" },
+        { name: "The Noir",     img: "assets/asset-12.png",    alt: "Black Numerals Bonds watch — dial with full black numeral markers", desc: "Dial with full black numeral markers.", buy: "https://buy.stripe.com/cNi9ATagr0qz8zZdti7Zu3x" },
+        { name: "The Extraordinaire",  img: "assets/asset-13.png",     alt: "Art Deco Numerals Bonds watch — dial with Art Deco style numeral markers", desc: "Dial with Art Deco style numeral markers.", buy: "https://buy.stripe.com/28EbJ1gEP8X57vVcpe7Zu3y" }
       ];
 
       function ladiesSpecs(size, movement, finish) {
@@ -485,22 +499,28 @@
       }
 
       var LADIES = [
-        { name: "Ladies' Pearl 31mm",   img: "assets/asset-13.png",   alt: "Ladies' Pearl 31mm Bonds dial — pearl dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Gold-tone"),   buy: "https://buy.stripe.com/dRm9AT9cnddl5nN2OE7Zu3M" },
-        { name: "Ladies' Pink 31mm",    img: "assets/asset-14.png",    alt: "Ladies' Pink 31mm Bonds dial — pink dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Silver-tone"), buy: "https://buy.stripe.com/4gMfZhgEP5KTg2rcpe7Zu3N" },
-        { name: "Ladies' Yellow 31mm",  img: "assets/asset-15.png",  alt: "Ladies' Yellow 31mm Bonds dial — yellow dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Silver-tone"), buy: "https://buy.stripe.com/14A4gzfALa19dUjgFu7Zu3O" },
-        { name: "Ladies' White 31mm",   img: "assets/asset-16.png",   alt: "Ladies' White 31mm Bonds dial — white dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Gold-tone"),   buy: "https://buy.stripe.com/3cI6oH60bc9h7vV88Y7Zu3P" },
-        { name: "Ladies' Black 31mm",   img: "assets/asset-17.png",   alt: "Ladies' Black 31mm Bonds dial — black dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Gold-tone"),   buy: "https://buy.stripe.com/bJe00j9cngpxdUjexm7Zu3Q" },
-        { name: "Ladies' Red 31mm",     img: "assets/asset-18.png",     alt: "Ladies' Red 31mm Bonds dial — red dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Silver-tone"), buy: "https://buy.stripe.com/eVq5kD1JV3CL3fFdti7Zu3R" },
-        { name: "Ladies' Emerald 31mm", img: "assets/asset-19.png", alt: "Ladies' Emerald 31mm Bonds dial — emerald green dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Silver-tone"), buy: "https://buy.stripe.com/cNi9ATcozflt7vV2OE7Zu3S" },
-        { name: "Ladies' Blush 31mm",   img: "assets/asset-20.png",   alt: "Ladies' Blush 31mm Bonds dial — blush dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Silver-tone"), buy: "https://buy.stripe.com/eVq14nfALa19g2r2OE7Zu3T" },
-        { name: "Ladies' Pearl 28mm",   img: "assets/asset-13.png",   alt: "Ladies' Pearl 28mm Bonds dial — pearl dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), buy: "https://buy.stripe.com/00w5kDewH8X5g2r0Gw7Zu3U" },
-        { name: "Ladies' Pink 28mm",    img: "assets/asset-14.png",    alt: "Ladies' Pink 28mm Bonds dial — pink dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), buy: "https://buy.stripe.com/5kQ9ATfAL0qzg2rfBq7Zu3V" },
-        { name: "Ladies' Yellow 28mm",  img: "assets/asset-15.png",  alt: "Ladies' Yellow 28mm Bonds dial — yellow dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), buy: "https://buy.stripe.com/8x25kD74fc9h5nNah67Zu3W" },
-        { name: "Ladies' White 28mm",   img: "assets/asset-16.png",   alt: "Ladies' White 28mm Bonds dial — white dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), buy: "https://buy.stripe.com/4gM7sLgEPgpx9E3ah67Zu3X" },
-        { name: "Ladies' Black 28mm",   img: "assets/asset-17.png",   alt: "Ladies' Black 28mm Bonds dial — black dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), buy: "https://buy.stripe.com/aFa5kDbkv5KTeYnbla7Zu3Y" },
-        { name: "Ladies' Red 28mm",     img: "assets/asset-18.png",     alt: "Ladies' Red 28mm Bonds dial — red dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), buy: "https://buy.stripe.com/00w8wPagr8X58zZah67Zu3Z" },
-        { name: "Ladies' Emerald 28mm", img: "assets/asset-19.png", alt: "Ladies' Emerald 28mm Bonds dial — emerald green dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), buy: "https://buy.stripe.com/28EcN5bkv1uD8zZ4WM7Zu40" },
-        { name: "Ladies' Blush 28mm",   img: "assets/asset-20.png",   alt: "Ladies' Blush 28mm Bonds dial — blush dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), buy: "https://buy.stripe.com/00wcN5cozehpaI774U7Zu41" }
+        { name: "The Duchess", img: "assets/asset-14.webp", alt: "Lady DateJust 31mm Bonds watch — 31mm case with fluted bezel, date window and custom BONDS dial", tag: "Premium", price: "$229.95", desc: "Custom BONDS dial, made to order — NH05 automatic, sapphire crystal, fluted bezel and date window.", specs: [["Movement", "NH05 automatic"], ["Case", "31mm"], ["Crystal", "Sapphire"], ["Dial", "Custom BONDS"], ["Water resistance", "100M"], ["Delivery", "Made to order"]], buy: "https://buy.stripe.com/aFa3cv3S37T19E360Q7Zv0g" },
+        { name: "The Belle", img: "assets/asset-15.webp", alt: "Lady Dress 26mm Bonds watch — 26mm case with pink mother-of-pearl diamond dial and custom BONDS dial", tag: "Premium", price: "$229.95", desc: "Custom BONDS dial, made to order — NH05 automatic, pink mother-of-pearl diamond dial, sapphire crystal.", specs: [["Movement", "NH05 automatic"], ["Case", "26mm"], ["Crystal", "Sapphire"], ["Dial", "Custom BONDS"], ["Water resistance", "50M"], ["Delivery", "Made to order"]], buy: "https://buy.stripe.com/fZucN5cozb5d5nN74U7Zv0h" },
+        { name: "The Heiress", img: "assets/asset-16.webp", alt: "Lady Automatic 33mm Bonds watch — 33mm automatic watch with sapphire crystal and custom BONDS dial", tag: "Premium", price: "$229.95", desc: "Custom BONDS dial, made to order — NH05 automatic with sapphire crystal.", specs: [["Movement", "NH05 automatic"], ["Case", "33mm"], ["Crystal", "Sapphire"], ["Dial", "Custom BONDS"], ["Delivery", "Made to order"]], buy: "https://buy.stripe.com/dRm3cv0FR2yH4jJ3SI7Zv0i" },
+        { name: "The Siren", img: "assets/asset-17.webp", alt: "Lady Diver 33mm Bonds watch — 33mm diver watch with sapphire crystal, exhibition case back and custom BONDS dial", tag: "Premium", price: "$229.95", desc: "Custom BONDS dial, made to order — NH05 automatic, sapphire crystal, exhibition case back.", specs: [["Movement", "NH05 automatic"], ["Case", "33mm"], ["Crystal", "Sapphire"], ["Dial", "Custom BONDS"], ["Water resistance", "10ATM"], ["Delivery", "Made to order"]], buy: "https://buy.stripe.com/00waEX4W71uD5nN74U7Zv0j" },
+        { name: "The Plaza", img: "assets/asset-18.webp", alt: "Lady Tank 31mm Bonds watch — 31mm square tank case with custom BONDS dial", tag: "Premium", price: "$159.95", desc: "Custom BONDS dial, made to order — VJ24 quartz in a 31mm square case.", specs: [["Movement", "VJ24 quartz"], ["Case", "31mm square"], ["Dial", "Custom BONDS"], ["Water resistance", "3ATM"], ["Delivery", "Made to order"]], buy: "https://buy.stripe.com/9B68wP74f5KT3fF60Q7Zv0k" },
+        { name: "The Bijou", img: "assets/asset-19.webp", alt: "Lady Square 27mm Bonds watch — 27mm square case with custom BONDS dial", tag: "Premium", price: "$154.95", desc: "Custom BONDS dial, made to order — VJ20 quartz in a 27mm square case.", specs: [["Movement", "VJ20 quartz"], ["Case", "27mm square"], ["Dial", "Custom BONDS"], ["Delivery", "Made to order"]], buy: "https://buy.stripe.com/8x2cN5coz4GPeYn2OE7Zv0l" },
+        { name: "The Prosecco 31mm",   img: "assets/asset-20.png",   alt: "Ladies' Pearl 31mm Bonds dial — pearl dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Gold-tone"),   desc: "Pearl dial with gold numeral markers.", buy: "https://buy.stripe.com/dRm9AT9cnddl5nN2OE7Zu3M" },
+        { name: "The Rosé 31mm",    img: "assets/asset-21.png",    alt: "Ladies' Pink 31mm Bonds dial — pink dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Silver-tone"), desc: "Pink dial with gold numeral markers.", buy: "https://buy.stripe.com/4gMfZhgEP5KTg2rcpe7Zu3N" },
+        { name: "The Chardonnay 31mm",  img: "assets/asset-22.png",  alt: "Ladies' Yellow 31mm Bonds dial — yellow dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Silver-tone"), desc: "Yellow dial with gold numeral markers.", buy: "https://buy.stripe.com/14A4gzfALa19dUjgFu7Zu3O" },
+        { name: "The Riesling 31mm",   img: "assets/asset-23.png",   alt: "Ladies' White 31mm Bonds dial — white dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Gold-tone"),   desc: "White dial with gold numeral markers.", buy: "https://buy.stripe.com/3cI6oH60bc9h7vV88Y7Zu3P" },
+        { name: "The Cabernet 31mm",   img: "assets/asset-24.png",   alt: "Ladies' Black 31mm Bonds dial — black dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Gold-tone"),   desc: "Black dial with gold numeral markers.", buy: "https://buy.stripe.com/bJe00j9cngpxdUjexm7Zu3Q" },
+        { name: "The Pinot Noir 31mm",     img: "assets/asset-25.png",     alt: "Ladies' Red 31mm Bonds dial — red dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Silver-tone"), desc: "Red dial with gold numeral markers.", buy: "https://buy.stripe.com/eVq5kD1JV3CL3fFdti7Zu3R" },
+        { name: "The Vin Verde 31mm", img: "assets/asset-26.png", alt: "Ladies' Emerald 31mm Bonds dial — emerald green dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Silver-tone"), desc: "Emerald green dial with gold numeral markers.", buy: "https://buy.stripe.com/cNi9ATcozflt7vV2OE7Zu3S" },
+        { name: "The Zinfandel 31mm",   img: "assets/asset-27.png",   alt: "Ladies' Blush 31mm Bonds dial — blush dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("31mm", "Seiko", "Silver-tone"), desc: "Blush dial with gold numeral markers.", buy: "https://buy.stripe.com/eVq14nfALa19g2r2OE7Zu3T" },
+        { name: "The Prosecco 28mm",   img: "assets/asset-20.png",   alt: "Ladies' Pearl 28mm Bonds dial — pearl dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), desc: "Pearl dial with gold numeral markers.", buy: "https://buy.stripe.com/00w5kDewH8X5g2r0Gw7Zu3U" },
+        { name: "The Rosé 28mm",    img: "assets/asset-21.png",    alt: "Ladies' Pink 28mm Bonds dial — pink dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), desc: "Pink dial with gold numeral markers.", buy: "https://buy.stripe.com/5kQ9ATfAL0qzg2rfBq7Zu3V" },
+        { name: "The Chardonnay 28mm",  img: "assets/asset-22.png",  alt: "Ladies' Yellow 28mm Bonds dial — yellow dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), desc: "Yellow dial with gold numeral markers.", buy: "https://buy.stripe.com/8x25kD74fc9h5nNah67Zu3W" },
+        { name: "The Riesling 28mm",   img: "assets/asset-23.png",   alt: "Ladies' White 28mm Bonds dial — white dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), desc: "White dial with gold numeral markers.", buy: "https://buy.stripe.com/4gM7sLgEPgpx9E3ah67Zu3X" },
+        { name: "The Cabernet 28mm",   img: "assets/asset-24.png",   alt: "Ladies' Black 28mm Bonds dial — black dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), desc: "Black dial with gold numeral markers.", buy: "https://buy.stripe.com/aFa5kDbkv5KTeYnbla7Zu3Y" },
+        { name: "The Pinot Noir 28mm",     img: "assets/asset-25.png",     alt: "Ladies' Red 28mm Bonds dial — red dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), desc: "Red dial with gold numeral markers.", buy: "https://buy.stripe.com/00w8wPagr8X58zZah67Zu3Z" },
+        { name: "The Vin Verde 28mm", img: "assets/asset-26.png", alt: "Ladies' Emerald 28mm Bonds dial — emerald green dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), desc: "Emerald green dial with gold numeral markers.", buy: "https://buy.stripe.com/28EcN5bkv1uD8zZ4WM7Zu40" },
+        { name: "The Zinfandel 28mm",   img: "assets/asset-27.png",   alt: "Ladies' Blush 28mm Bonds dial — blush dial with gold numeral markers", contain: true, price: "$69.95", specs: ladiesSpecs("28mm", "Citizen", "Black"), desc: "Blush dial with gold numeral markers.", buy: "https://buy.stripe.com/00wcN5cozehpaI774U7Zu41" }
       ];
 
       function renderWatch(w, specs, gridEl) {
@@ -543,6 +563,13 @@
         top.appendChild(price);
         body.appendChild(top);
 
+        if (w.desc) {
+          var desc = document.createElement("p");
+          desc.className = "desc";
+          desc.textContent = w.desc;
+          body.appendChild(desc);
+        }
+
         var ul = document.createElement("ul");
         ul.className = "specs";
         specs.forEach(function (s) {
@@ -569,7 +596,7 @@
         gridEl.appendChild(card);
       }
 
-      WATCHES.forEach(function (w) { renderWatch(w, SPECS, document.getElementById("grid")); });
+      WATCHES.forEach(function (w) { renderWatch(w, w.specs || SPECS, document.getElementById("grid")); });
       LADIES.forEach(function (w) { renderWatch(w, w.specs, document.getElementById("ladiesGrid")); });
 
       var lightbox = document.getElementById("lightbox");
