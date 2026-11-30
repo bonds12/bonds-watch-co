@@ -27,6 +27,11 @@
         --hero-bg: #100e0a;
         --hero-ink: #f3ead3;
         --hero-soft: #c9bfa4;
+        --shelf-bg: #ece3cf;
+        --shelf-edge: #cbbd97;
+        --tile-face: #fffaf0;
+        --tile-glow: rgba(255, 214, 130, 0.55);
+        --pedestal: rgba(64, 48, 16, 0.28);
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
@@ -45,6 +50,11 @@
           --hero-bg: #060504;
           --hero-ink: #f3ead3;
           --hero-soft: #c9bfa4;
+          --shelf-bg: #1d1912;
+          --shelf-edge: #4a3f24;
+          --tile-face: #221d14;
+          --tile-glow: rgba(255, 196, 84, 0.22);
+          --pedestal: rgba(0, 0, 0, 0.55);
           color-scheme: dark;
         }
       }
@@ -155,145 +165,139 @@
       }
       .spec-strip b { color: var(--gold); font-weight: 600; }
 
-      /* ---------- Collection ---------- */
-      main { max-width: 1180px; margin: 0 auto; padding: 2.6rem 1.25rem 1rem; }
-      @media (min-width: 820px) { main { padding-left: 2rem; padding-right: 2rem; } }
-      .collection { max-width: 1180px; margin: 0 auto; padding: 1.2rem 1.25rem 1rem; }
-      @media (min-width: 820px) { .collection { padding-left: 2rem; padding-right: 2rem; } }
-      .collection-head { text-align: center; margin-bottom: 2.2rem; }
+      /* ---------- Collections & display shelves ---------- */
+      main, .collection { max-width: 1180px; margin: 0 auto; padding: 2.4rem 1.25rem 0.6rem; }
+      @media (min-width: 820px) { main, .collection { padding-left: 2rem; padding-right: 2rem; } }
+      .collection-head { text-align: center; margin-bottom: 1.6rem; }
       .collection-head h2 {
         font-size: clamp(1.8rem, 4vw, 2.5rem);
         font-weight: 600;
         letter-spacing: 0.06em;
         margin: 0 0 0.5rem;
       }
-      .collection-head p { margin: 0; color: var(--ink-soft); font-size: 1.02rem; }
-      .collection-head p button {
-        background: none; border: none; padding: 0.35rem 0.15rem;
-        font: inherit; color: var(--gold); font-weight: 500;
-        text-decoration: underline; cursor: pointer; min-height: 2.25rem;
+      .collection-head p { margin: 0 auto; color: var(--ink-soft); font-size: 1.02rem; max-width: 44rem; }
+      .collection-count {
+        display: inline-block;
+        margin-top: 0.7rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 500;
       }
 
-      .grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.6rem;
-      }
-      @media (min-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-      @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-
-      .card {
-        background: var(--surface);
+      /* The shelf: a warm-lit case the watches stand in, several side by side */
+      .shelf {
+        background: linear-gradient(180deg, var(--shelf-bg), var(--bg-deep));
         border: 1px solid var(--line);
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
+        padding: 1.4rem 1.1rem 1.6rem;
+        perspective: 1400px;
       }
-      .card-fig {
-        margin: 0;
-        background: var(--frame);
-        position: relative;
-        cursor: zoom-in;
+      .shelf-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem 1rem;
+      }
+      @media (min-width: 640px) { .shelf-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (min-width: 1024px) { .shelf-grid { grid-template-columns: repeat(4, 1fr); gap: 1.8rem 1.2rem; } }
+
+      .watch-tile {
+        appearance: none;
+        background: none;
         border: none;
         padding: 0;
-        width: 100%;
-        display: block;
+        margin: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transform-style: preserve-3d;
       }
-      .card-fig img {
+      .watch-tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+      .stage {
+        position: relative;
         width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-        display: block;
+        aspect-ratio: 4 / 5;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background:
+          radial-gradient(ellipse 90% 55% at 50% 18%, var(--tile-glow), transparent 70%),
+          linear-gradient(180deg, var(--tile-face), var(--shelf-bg));
+        border: 1px solid var(--line);
+        overflow: hidden;
+        transform-style: preserve-3d;
       }
-      .card-fig.contain { background: #0a0a0a; }
-      .card-fig.contain img { object-fit: contain; }
+      /* soft pool of shadow the watch stands in */
+      .stage::after {
+        content: "";
+        position: absolute;
+        left: 12%; right: 12%; bottom: 7%;
+        height: 14px;
+        background: var(--pedestal);
+        border-radius: 50%;
+        filter: blur(7px);
+      }
+      /* the shelf board under each row of watches */
+      .stage::before {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        height: 10px;
+        background: linear-gradient(180deg, var(--shelf-edge), transparent);
+        opacity: 0.85;
+      }
+      .stage img {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 0.7rem 0.7rem 1.1rem;
+        transform: rotateY(-7deg) rotateX(3deg) translateZ(18px);
+        filter: drop-shadow(10px 14px 12px rgba(30, 22, 6, 0.35));
+        transition: transform 0.45s ease, filter 0.45s ease;
+      }
+      .watch-tile:hover .stage img, .watch-tile:focus-visible .stage img {
+        transform: rotateY(5deg) rotateX(0deg) translateZ(30px) translateY(-5px);
+        filter: drop-shadow(-8px 18px 16px rgba(30, 22, 6, 0.4));
+      }
       .tag {
         position: absolute;
-        top: 0.7rem; left: 0.7rem;
+        z-index: 2;
+        top: 0.6rem; left: 0.6rem;
         background: #100e0a;
         color: var(--gold-bright);
         border: 1px solid var(--gold);
-        font-size: 0.78rem;
+        font-size: 0.72rem;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        padding: 0.3rem 0.6rem;
+        padding: 0.28rem 0.55rem;
         pointer-events: none;
       }
-      .zoom-hint {
-        position: absolute;
-        right: 0.7rem; bottom: 0.7rem;
-        background: rgba(10, 9, 6, 0.72);
-        color: #f3ead3;
-        font-size: 0.78rem;
-        letter-spacing: 0.08em;
-        padding: 0.25rem 0.55rem;
-        pointer-events: none;
-      }
-      .card-body {
-        padding: 1.15rem 1.25rem 1.35rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.55rem;
-        flex: 1;
-      }
-      .card-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 1rem;
-      }
-      .card h3 {
-        margin: 0;
-        font-size: 1.35rem;
+      .tile-name {
+        margin-top: 0.75rem;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.18rem;
         font-weight: 600;
         letter-spacing: 0.03em;
+        line-height: 1.25;
       }
-      .price {
-        font-size: 1.2rem;
-        font-weight: 500;
-        color: var(--gold);
-        white-space: nowrap;
-      }
-      .desc {
-        margin: 0;
-        color: var(--ink-soft);
-        font-size: 0.98rem;
-      }
-      .specs {
-        list-style: none;
-        margin: 0.2rem 0 0;
-        padding: 0.8rem 0 0;
-        border-top: 1px solid var(--line);
-        color: var(--ink-soft);
-        font-size: 0.96rem;
-        display: grid;
-        gap: 0.3rem;
-      }
-      .specs li { display: flex; justify-content: space-between; gap: 1rem; }
-      .specs li span:first-child { letter-spacing: 0.05em; }
-      .specs li span:last-child { color: var(--ink); font-weight: 400; text-align: right; }
-      .buy {
-        margin-top: auto;
-        padding-top: 1rem;
-      }
-      .buy a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        min-height: 3rem;
-        font-family: "Jost", sans-serif;
-        font-size: 1rem;
-        font-weight: 600;
-        letter-spacing: 0.18em;
+      .tile-price { color: var(--gold); font-weight: 500; font-size: 1.05rem; margin-top: 0.15rem; }
+      .tile-hint {
+        margin-top: 0.2rem;
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        text-decoration: none;
-        background: var(--gold);
-        color: #17150f;
-        border: 1px solid var(--gold);
-        cursor: pointer;
+        color: var(--ink-soft);
       }
-      .buy a:hover, .buy a:focus-visible { background: var(--gold-bright); border-color: var(--gold-bright); }
+      @media (prefers-reduced-motion: reduce) {
+        .stage img { transition: none; transform: none; }
+        .watch-tile:hover .stage img, .watch-tile:focus-visible .stage img { transform: none; }
+      }
 
       /* ---------- Notes ---------- */
       .notes {
@@ -341,42 +345,114 @@
       }
       .footer-inner p { margin: 0.2rem 0; }
 
-      /* ---------- Lightbox ---------- */
-      .lightbox {
+      /* ---------- Watch card (detail dialog) ---------- */
+      .detail {
         position: fixed;
         inset: 0;
-        background: rgba(5, 4, 3, 0.94);
+        background: rgba(5, 4, 3, 0.9);
         display: none;
         align-items: center;
         justify-content: center;
-        flex-direction: column;
-        gap: 1rem;
-        padding: 1.25rem;
+        padding: 1rem;
         z-index: 50;
+        overflow-y: auto;
       }
-      .lightbox.open { display: flex; }
-      .lightbox img {
-        max-width: min(92vw, 880px);
-        max-height: 76vh;
-        object-fit: contain;
+      .detail.open { display: flex; }
+      .detail-card {
+        background: var(--surface);
+        color: var(--ink);
         border: 1px solid var(--gold);
-        background: #0a0a0a;
+        max-width: 880px;
+        width: 100%;
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+        display: grid;
+        position: relative;
       }
-      .lightbox .lb-name {
-        color: #f3ead3;
-        font-family: "Playfair Display", Georgia, serif;
-        font-size: 1.4rem;
-        letter-spacing: 0.05em;
-        text-align: center;
+      @media (min-width: 720px) { .detail-card { grid-template-columns: 1fr 1fr; } }
+      .detail-stage {
+        position: relative;
+        min-height: 320px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background:
+          radial-gradient(ellipse 90% 55% at 50% 18%, var(--tile-glow), transparent 70%),
+          linear-gradient(180deg, var(--tile-face), var(--shelf-bg));
+        perspective: 900px;
+        overflow: hidden;
       }
-      .lightbox .lb-name span { color: var(--gold-bright); font-family: "Jost", sans-serif; font-size: 1.05rem; margin-left: 0.6rem; }
-      .lb-close {
+      .detail-stage::after {
+        content: "";
         position: absolute;
-        top: 0.9rem; right: 0.9rem;
+        left: 15%; right: 15%; bottom: 6%;
+        height: 16px;
+        background: var(--pedestal);
+        border-radius: 50%;
+        filter: blur(8px);
+      }
+      .detail-stage img {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        max-height: 520px;
+        object-fit: contain;
+        padding: 1.2rem;
+        transform: rotateY(-6deg) rotateX(2deg);
+        filter: drop-shadow(12px 16px 14px rgba(30, 22, 6, 0.35));
+      }
+      .detail-body {
+        padding: 1.6rem 1.6rem 1.8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .detail-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+      .detail-body h3 { margin: 0; font-size: 1.7rem; font-weight: 600; letter-spacing: 0.03em; }
+      .detail-price { font-size: 1.3rem; font-weight: 500; color: var(--gold); white-space: nowrap; }
+      .detail-desc { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+      .specs {
+        list-style: none;
+        margin: 0.3rem 0 0;
+        padding: 0.85rem 0 0;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+        display: grid;
+        gap: 0.35rem;
+      }
+      .specs li { display: flex; justify-content: space-between; gap: 1rem; }
+      .specs li span:first-child { letter-spacing: 0.05em; }
+      .specs li span:last-child { color: var(--ink); font-weight: 400; text-align: right; }
+      .buy { margin-top: auto; padding-top: 1.1rem; }
+      .buy a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 3rem;
+        font-family: "Jost", sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        text-decoration: none;
+        background: var(--gold);
+        color: #17150f;
+        border: 1px solid var(--gold);
+        cursor: pointer;
+      }
+      .buy a:hover, .buy a:focus-visible { background: var(--gold-bright); border-color: var(--gold-bright); }
+      .detail-note { margin: 0; font-size: 0.9rem; color: var(--ink-soft); text-align: center; }
+      .detail-close {
+        position: absolute;
+        top: 0.7rem; right: 0.7rem;
+        z-index: 3;
         width: 3rem; height: 3rem;
         border-radius: 50%;
         border: 1px solid var(--gold);
-        background: transparent;
+        background: rgba(16, 14, 10, 0.85);
         color: #f3ead3;
         font-size: 1.4rem;
         line-height: 1;
@@ -412,37 +488,49 @@
       </div>
     </div>
 
-    <main>
+    <main aria-label="Men's watches">
       <div class="collection-head">
-        <h2>The Collection</h2>
-        <p>Thirteen watches — The Nautilus, our premium sapphire automatic, at $229.00, and twelve custom dials at $99.95 each. Tap any watch to see the dial up close.</p>
+        <h2>Men's Collection</h2>
+        <p>Thirteen watches on display — The Nautilus, our premium sapphire automatic, at $229.00, and twelve custom dials at $99.95 each. Tap any watch to open its card.</p>
+        <span class="collection-count">13 watches</span>
       </div>
-
-      <div class="grid" id="grid"></div>
+      <div class="shelf"><div class="shelf-grid" id="grid"></div></div>
     </main>
 
     <section class="collection" aria-label="Ladies' watches">
       <div class="collection-head">
-        <h2>The Ladies' Collection</h2>
-        <p>Twenty-two watches — six premium Tandorio models with custom BONDS dials, made to order, first, then sixteen dials in two sizes — the 31mm and the 28mm — $69.95 each. Tap any watch to see the dial up close.</p>
+        <h2>Ladies' Collection</h2>
+        <p>Sixteen dials in two sizes — the 31mm and the 28mm — on black leather straps, $69.95 each. Tap any watch to open its card.</p>
+        <span class="collection-count">16 watches</span>
       </div>
-      <div class="grid" id="ladiesGrid"></div>
+      <div class="shelf"><div class="shelf-grid" id="ladiesGrid"></div></div>
+    </section>
+
+    <section class="collection" aria-label="Ladies' premium watches">
+      <div class="collection-head">
+        <h2>Ladies' Premium Collection</h2>
+        <p>Six premium Tandorio models with custom BONDS dials, made to order — from $154.95 to $229.95. Tap any watch to open its card.</p>
+        <span class="collection-count">6 watches</span>
+      </div>
+      <div class="shelf"><div class="shelf-grid" id="ladiesPremiumGrid"></div></div>
     </section>
 
     <section class="collection" aria-label="Tourbillon watches">
       <div class="collection-head">
-        <h2>The Tourbillon Collection</h2>
-        <p>Six tourbillons, custom made to order — the twin-cage Twin and Atlas at $989.95, down to The Prism at $499.95. Tap any watch to see the dial up close.</p>
+        <h2>Tourbillon Collection</h2>
+        <p>Six tourbillons, custom made to order — the twin-cage Twin and Atlas at $989.95, down to The Prism at $499.95. Tap any watch to open its card.</p>
+        <span class="collection-count">6 watches</span>
       </div>
-      <div class="grid" id="tourbillonGrid"></div>
+      <div class="shelf"><div class="shelf-grid" id="tourbillonGrid"></div></div>
     </section>
 
     <section class="collection" aria-label="Sports watches">
       <div class="collection-head">
-        <h2>The Sports Collection</h2>
-        <p>Six sports watches, custom made to order — five 200M dive watches from $214.95 to $299.95, plus The Heavyweight, a 46mm steel automatic at $99.95. Tap any watch to see the dial up close.</p>
+        <h2>Sports Collection</h2>
+        <p>Six sports watches, custom made to order — five 200M dive watches from $214.95 to $299.95, plus The Heavyweight, a 46mm steel automatic at $99.95. Tap any watch to open its card.</p>
+        <span class="collection-count">6 watches</span>
       </div>
-      <div class="grid" id="sportsGrid"></div>
+      <div class="shelf"><div class="shelf-grid" id="sportsGrid"></div></div>
     </section>
 
     <section class="notes">
@@ -465,10 +553,26 @@
       </div>
     </footer>
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Watch dial close-up">
-      <button class="lb-close" id="lbClose" aria-label="Close close-up">&times;</button>
-      <img id="lbImg" alt="" />
-      <div class="lb-name" id="lbName"></div>
+    <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailName">
+      <div class="detail-card">
+        <button class="detail-close" id="detailClose" aria-label="Close watch card">&times;</button>
+        <div class="detail-stage">
+          <span class="tag" id="detailTag" hidden></span>
+          <img id="detailImg" alt="" />
+        </div>
+        <div class="detail-body">
+          <div class="detail-top">
+            <h3 id="detailName"></h3>
+            <span class="detail-price" id="detailPrice"></span>
+          </div>
+          <p class="detail-desc" id="detailDesc"></p>
+          <ul class="specs" id="detailSpecs"></ul>
+          <div class="buy">
+            <a id="detailBuy" href="#" target="_blank" rel="noopener">Buy</a>
+          </div>
+          <p class="detail-note">Custom made to order — please allow about 3 weeks for delivery.</p>
+        </div>
+      </div>
     </div>
 
     <script>
@@ -574,111 +678,97 @@
         { name: "The Heavyweight", img: "assets/asset-39.webp", alt: "The Heavyweight Bonds watch — steel automatic in a 46mm case on a steel bracelet, 3ATM splash-proof", price: "$99.95", desc: "Steel automatic in a 46mm case on a steel bracelet. 3ATM — splash-proof only: fine for rain and hand-washing, not for swimming or the shower.", specs: sportsSpecs("Automatic", "46mm steel", "3ATM"), buy: "https://buy.stripe.com/cNieVdewHddl9E374U7Zv0G" }
       ];
 
-      function renderWatch(w, specs, gridEl) {
-        var card = document.createElement("article");
-        card.className = "card";
+      function renderTile(w, specs, gridEl) {
+        var tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "watch-tile";
+        tile.setAttribute("aria-label", "Open the card for " + w.name + ", " + (w.price || "$99.95"));
 
-        var fig = document.createElement("button");
-        fig.type = "button";
-        fig.className = "card-fig" + (w.contain ? " contain" : "");
-        fig.setAttribute("aria-label", "View the " + w.name + " dial up close");
+        var stage = document.createElement("span");
+        stage.className = "stage";
         var img = document.createElement("img");
         img.src = w.img;
         img.alt = w.alt;
         img.loading = "lazy";
-        fig.appendChild(img);
+        stage.appendChild(img);
         if (w.tag) {
           var tag = document.createElement("span");
           tag.className = "tag";
           tag.textContent = w.tag;
-          fig.appendChild(tag);
+          stage.appendChild(tag);
         }
-        var hint = document.createElement("span");
-        hint.className = "zoom-hint";
-        hint.textContent = "Tap to enlarge";
-        fig.appendChild(hint);
-        fig.addEventListener("click", function () { openLightbox(w); });
-        card.appendChild(fig);
+        tile.appendChild(stage);
 
-        var body = document.createElement("div");
-        body.className = "card-body";
+        var name = document.createElement("span");
+        name.className = "tile-name";
+        name.textContent = w.name;
+        tile.appendChild(name);
 
-        var top = document.createElement("div");
-        top.className = "card-top";
-        var h3 = document.createElement("h3");
-        h3.textContent = w.name;
         var price = document.createElement("span");
-        price.className = "price";
+        price.className = "tile-price";
         price.textContent = w.price || "$99.95";
-        top.appendChild(h3);
-        top.appendChild(price);
-        body.appendChild(top);
+        tile.appendChild(price);
 
-        if (w.desc) {
-          var desc = document.createElement("p");
-          desc.className = "desc";
-          desc.textContent = w.desc;
-          body.appendChild(desc);
-        }
+        var hint = document.createElement("span");
+        hint.className = "tile-hint";
+        hint.textContent = "Tap for card";
+        tile.appendChild(hint);
 
-        var ul = document.createElement("ul");
-        ul.className = "specs";
-        specs.forEach(function (s) {
-          var li = document.createElement("li");
-          var a = document.createElement("span"); a.textContent = s[0];
-          var b = document.createElement("span"); b.textContent = s[1];
-          li.appendChild(a); li.appendChild(b);
-          ul.appendChild(li);
-        });
-        body.appendChild(ul);
-
-        var buy = document.createElement("div");
-        buy.className = "buy";
-        var link = document.createElement("a");
-        link.href = w.buy;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "Buy";
-        link.setAttribute("aria-label", "Buy the " + w.name + " watch for " + (w.price || "$99.95"));
-        buy.appendChild(link);
-        body.appendChild(buy);
-
-        card.appendChild(body);
-        gridEl.appendChild(card);
+        tile.addEventListener("click", function () { openDetail(w, specs); });
+        gridEl.appendChild(tile);
       }
 
-      WATCHES.forEach(function (w) { renderWatch(w, w.specs || SPECS, document.getElementById("grid")); });
-      LADIES.forEach(function (w) { renderWatch(w, w.specs, document.getElementById("ladiesGrid")); });
-      TOURBILLON.forEach(function (w) { renderWatch(w, w.specs, document.getElementById("tourbillonGrid")); });
-      SPORTS.forEach(function (w) { renderWatch(w, w.specs, document.getElementById("sportsGrid")); });
+      WATCHES.forEach(function (w) { renderTile(w, w.specs || SPECS, document.getElementById("grid")); });
+      LADIES.slice(6).forEach(function (w) { renderTile(w, w.specs, document.getElementById("ladiesGrid")); });
+      LADIES.slice(0, 6).forEach(function (w) { renderTile(w, w.specs, document.getElementById("ladiesPremiumGrid")); });
+      TOURBILLON.forEach(function (w) { renderTile(w, w.specs, document.getElementById("tourbillonGrid")); });
+      SPORTS.forEach(function (w) { renderTile(w, w.specs, document.getElementById("sportsGrid")); });
 
-      var lightbox = document.getElementById("lightbox");
-      var lbImg = document.getElementById("lbImg");
-      var lbName = document.getElementById("lbName");
-      var lbClose = document.getElementById("lbClose");
+      var detail = document.getElementById("detail");
+      var detailImg = document.getElementById("detailImg");
+      var detailTag = document.getElementById("detailTag");
+      var detailName = document.getElementById("detailName");
+      var detailPrice = document.getElementById("detailPrice");
+      var detailDesc = document.getElementById("detailDesc");
+      var detailSpecs = document.getElementById("detailSpecs");
+      var detailBuy = document.getElementById("detailBuy");
+      var detailClose = document.getElementById("detailClose");
       var lastFocus = null;
 
-      function openLightbox(w) {
+      function openDetail(w, specs) {
         lastFocus = document.activeElement;
-        lbImg.src = w.img;
-        lbImg.alt = w.alt;
-        lbName.innerHTML = "";
-        lbName.appendChild(document.createTextNode(w.name));
-        var p = document.createElement("span");
-        p.textContent = w.price || "$99.95";
-        lbName.appendChild(p);
-        lightbox.classList.add("open");
-        lbClose.focus();
+        detailImg.src = w.img;
+        detailImg.alt = w.alt;
+        if (w.tag) { detailTag.textContent = w.tag; detailTag.hidden = false; }
+        else { detailTag.hidden = true; }
+        detailName.textContent = w.name;
+        detailPrice.textContent = w.price || "$99.95";
+        detailDesc.textContent = w.desc || "";
+        detailDesc.style.display = w.desc ? "" : "none";
+        detailSpecs.innerHTML = "";
+        specs.forEach(function (sp) {
+          var li = document.createElement("li");
+          var a = document.createElement("span"); a.textContent = sp[0];
+          var b = document.createElement("span"); b.textContent = sp[1];
+          li.appendChild(a); li.appendChild(b);
+          detailSpecs.appendChild(li);
+        });
+        detailBuy.href = w.buy;
+        detailBuy.setAttribute("aria-label", "Buy " + w.name + " for " + (w.price || "$99.95"));
+        detail.classList.add("open");
+        document.body.style.overflow = "hidden";
+        detailClose.focus();
       }
-      function closeLightbox() {
-        lightbox.classList.remove("open");
-        lbImg.removeAttribute("src");
+      function closeDetail() {
+        detail.classList.remove("open");
+        document.body.style.overflow = "";
+        detailImg.removeAttribute("src");
         if (lastFocus) lastFocus.focus();
       }
-      lbClose.addEventListener("click", closeLightbox);
-      lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+      detailClose.addEventListener("click", closeDetail);
+      detail.addEventListener("click", function (e) { if (e.target === detail) closeDetail(); });
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+        if (e.key === "Escape" && detail.classList.contains("open")) closeDetail();
       });
     </script>
   </body>
