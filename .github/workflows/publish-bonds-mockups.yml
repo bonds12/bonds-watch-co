@@ -1,0 +1,27 @@
+name: publish-bonds-mockups
+on:
+  push:
+    paths:
+      - 'mockup-parts/DONE'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install BONDS mockup assets and index
+        run: |
+          cat mockup-parts/payload-part-* > /tmp/payload.tar.gz
+          echo "4fcb17d8bf39172213a7037d253226ca5a8458ef0f5d279e854a1164eaa4b9bd  /tmp/payload.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/payload.tar.gz
+          ls assets/*.jpeg | wc -l
+          grep -c "BONDS dial mockup" index.html
+          rm -rf mockup-parts .github/workflows/publish-bonds-mockups.yml
+      - name: Commit
+        run: |
+          git config user.name "bonds12"
+          git config user.email "bonds952003@gmail.com"
+          git add -A assets index.html mockup-parts .github/workflows/publish-bonds-mockups.yml
+          git commit -m "BONDS dial mockup photos (284 assets) + mockup labels"
+          git push
