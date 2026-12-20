@@ -606,7 +606,7 @@
           <div class="hero-rule"></div>
           <p class="lede">Three hundred thirty-seven watches. Two hundred eighty-six men's watches — ice blue, emerald, burgundy, and red lacquer dials, bronze divers, titanium pilots, and sixteen GMTs — plus sixteen His &amp; Hers matching sets, the Ladies' Collection, seventeen tourbillons, and six sports watches, every one custom made to order. Five smartwatches with Bluetooth calling and everyday wellness tracking round out the shelf.</p>
           <p class="hero-status">Each watch is <strong>custom made to order</strong> — please allow about 3 weeks for delivery.</p>
-          <p class="dial-disclosure"><strong>About the photos:</strong> many watches are shown in manufacturer photos, so the dial in those pictures may carry the manufacturer’s name. Your made-to-order watch is produced with a custom <strong>BONDS</strong> dial. Cards using a manufacturer photo are labeled as such.</p>
+          <p class="dial-disclosure"><strong>About the photos:</strong> many watches are shown as <strong>BONDS dial mockups</strong> so you can see the custom dial your made-to-order watch ships with. Mockup cards are labeled as such; final dial lettering is applied during production.</p>
         </div>
         <figure class="hero-figure">
           <img src="assets/asset-01.webp" alt="The Frost Bonds watch — the full watch: ice blue dial with full numeral markers, steel case and navy leather strap" />
@@ -1222,8 +1222,8 @@
           var photoNote = document.createElement("span");
           photoNote.className = "photo-note";
           photoNote.textContent = sectionName === "Smartwatches"
-            ? "Manufacturer photo"
-            : "Manufacturer photo \u2014 your watch ships with a custom BONDS dial";
+            ? "Product photo"
+            : "BONDS dial mockup \u2014 your watch ships with a custom BONDS dial";
           tile.appendChild(photoNote);
         }
 
@@ -1316,7 +1316,7 @@
         if (/\.(jpe?g|png)$/i.test(set.hisImg) || /\.(jpe?g|png)$/i.test(set.hersImg)) {
           var setNote = document.createElement("p");
           setNote.className = "photo-note";
-          setNote.textContent = "Manufacturer photo(s) shown \u2014 your set ships with custom BONDS dials.";
+          setNote.textContent = "BONDS dial mockup(s) shown \u2014 your set ships with custom BONDS dials.";
           card.appendChild(setNote);
         }
 
@@ -1384,7 +1384,7 @@
           detailSpecs.appendChild(li);
         });
         detailNote.textContent = (/\.(jpe?g|png)$/i.test(w.img)
-          ? "Manufacturer photo shown \u2014 the dial pictured may carry the manufacturer\u2019s name; your made-to-order watch ships with a custom BONDS dial. "
+          ? "BONDS dial mockup shown \u2014 your made-to-order watch ships with a custom BONDS dial. "
           : "") + (w.note || "Custom made to order \u2014 please allow about 3 weeks for delivery.");
         detailBuy.href = w.buy;
         detailBuy.setAttribute("aria-label", "Buy " + w.name + " for " + (w.price || "$99.95"));
